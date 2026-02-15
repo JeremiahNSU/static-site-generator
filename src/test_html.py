@@ -1,9 +1,9 @@
 import unittest
 
-from html import HTMLNode
+from html import HTMLNode, LeafNode
 
 
-class TestTextNode(unittest.TestCase):
+class TestHTMLNode(unittest.TestCase):
     def test_none_prop_output (self):
         Hnode = HTMLNode(props=None)
         result = Hnode.props_to_html()
@@ -19,4 +19,16 @@ class TestTextNode(unittest.TestCase):
         self.assertTrue(result.startswith(" "))
         self.assertIn(' href="a"', result)
         self.assertIn(' target="b"', result)
-    
+
+        
+class TestLeafNode(unittest.TestCase):    
+    def test_leaf_to_html_p(self):
+        node = LeafNode("p", "Hello, world!")
+        self.assertEqual(node.to_html(), "<p>Hello, world!</p>")
+    def test_leaf_with_None_tag_to_html(self):
+        node = LeafNode(None, "Hello, world!")
+        self.assertEqual(node.to_html(), "Hello, world!")
+    def test_leaf_with_None_value_to_html(self):
+        node = LeafNode("p", None)
+        with self.assertRaises(ValueError):
+            node.to_html() 
