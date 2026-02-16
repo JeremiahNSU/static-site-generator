@@ -27,14 +27,14 @@ class TestTextNode(unittest.TestCase):
 
     def test_not_eq(self):
         node = TextNode("This is a text node", TextType.BOLD, "https://www.boot.dev")
-        node2 = TextNode("What's a text node?", TextType.PLAIN)
+        node2 = TextNode("What's a text node?", TextType.TEXT)
         self.assertNotEqual(node, node2)
 
-    def test_text_to_html_plain_text(self):
-        node = TextNode("This is a plain text node", TextType.PLAIN)
+    def test_text_to_html_TEXT_text(self):
+        node = TextNode("This is a TEXT text node", TextType.TEXT)
         html_node = text_node_to_html_node(node)
         self.assertEqual(html_node.tag, None)
-        self.assertEqual(html_node.value, "This is a plain text node")     
+        self.assertEqual(html_node.value, "This is a TEXT text node")     
 
     def test_text_to_html_bold_text(self):
         node = TextNode("This is a bold text node", TextType.BOLD)
