@@ -27,7 +27,6 @@ def extract_markdown_images(text):
     if len(image_urls_and_alts) == 0:
         return []
     return image_urls_and_alts
-
 def extract_markdown_links(text):
     link_text_and_urls = re.findall(r"(?<!!)\[([^\[\]]*)\]\(([^\(\)]*)\)", text)
     if len(link_text_and_urls) == 0:
@@ -75,13 +74,17 @@ def split_nodes_link(old_nodes):
         
     return new_nodes
 
-if __name__ == "__main__":
-    # Example usage
-    nodes = [TextNode("[link](https://www.example.com) This is **bold** text and this is *italic* text and this is `code` and this is a and this is an image ![alt text](https://www.example.com/image.png", TextType.TEXT)]
-    # nodes = split_nodes_delimiter(nodes, "**", TextType.BOLD)
-    # nodes = split_nodes_delimiter(nodes, "*", TextType.ITALIC)
-    # nodes = split_nodes_delimiter(nodes, "`", TextType.CODE)
-    # nodes = split_nodes_image(nodes)
+def text_to_text_nodes(text):
+    nodes = [TextNode(text, TextType.TEXT)]
+    nodes = split_nodes_delimiter(nodes, "**", TextType.BOLD)
+    nodes = split_nodes_delimiter(nodes, "_", TextType.ITALIC)
+    nodes = split_nodes_delimiter(nodes, "`", TextType.CODE)
+    nodes = split_nodes_image(nodes)
     nodes = split_nodes_link(nodes)
-    for node in nodes:
-        print(node)
+    return nodes
+# if __name__ == "__main__":
+#     # Example usage
+#     text = "This is **text** with an _italic_ word and a `code block` and an ![obi wan image](https://i.imgur.com/fJRm4Vk.jpeg) and a [link](https://boot.dev)"
+#     new_nodes = text_to_text_nodes(text)
+#     for node in new_nodes:
+#         print(node)
