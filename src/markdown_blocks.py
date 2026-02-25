@@ -106,7 +106,7 @@ def markdown_code_to_html_code(code_block):
     code = code_block[4:-3]
     code_text_node = TextNode(code, TextType.CODE)
     new_code = text_node_to_html_node(code_text_node)
-    return HTMLNode("pre", None, children=[new_code])
+    return ParentNode("pre", [new_code])
 def markdown_ordered_list_to_html_ordered_list(ordered_list_block): 
     ordered_text_list = ordered_list_block.split("\n")
     li_nodes = []
@@ -117,7 +117,7 @@ def markdown_ordered_list_to_html_ordered_list(ordered_list_block):
             ordered_text_list[i] = line[digits+2:]
             children = text_to_child_html_nodes(ordered_text_list[i])
             li_nodes.append(ParentNode("li", children))
-    return HTMLNode("ol", None, children=li_nodes)
+    return ParentNode("ol", li_nodes)
 def markdown_unordered_list_to_html_unordered_list(unordered_list_block): 
     unordered_list = unordered_list_block.split("\n")
     li_nodes = []
@@ -126,7 +126,7 @@ def markdown_unordered_list_to_html_unordered_list(unordered_list_block):
             unordered_list[i] = line[2:]
             children = text_to_child_html_nodes(unordered_list[i])
             li_nodes.append(ParentNode("li", children))
-    return HTMLNode("ul", None, children=li_nodes)
+    return ParentNode("ul", li_nodes)
 
 
 # if __name__ == "__main__":
